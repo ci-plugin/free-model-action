@@ -1,6 +1,6 @@
 name: 'Free Model Call'
 description: 'Call the free model lanes through the official dsh headless profile and return the answer as a JSON result'
-author: 'free-model-action'
+author: 'ci-plugin'
 branding:
   icon: 'cpu'
   color: 'purple'

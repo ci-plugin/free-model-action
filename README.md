@@ -4,6 +4,9 @@
 调用 [`dsh-our-free-model`](https://github.com/Ebony-Vinyl/dsh-our-free-model)
 提供的免费模型车道。
 
+发布地址：<https://github.com/ci-plugin/free-model-action>。工作流通过
+`ci-plugin/free-model-action@v1` 引用已发布的 action。
+
 运行时它做四件事：
 
 1. 安装 `@deepseek-ai/dsh`（默认 `latest`）；
@@ -42,7 +45,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - id: ai
-        uses: OWNER/free-model-action@v1
+        uses: ci-plugin/free-model-action@v1
         with:
           prompt: |
             Summarize the repository's purpose in three bullet points.
@@ -99,7 +102,7 @@ steps:
       } > "$RUNNER_TEMP/prompt.txt"
 
   - id: review
-    uses: OWNER/free-model-action@v1
+    uses: ci-plugin/free-model-action@v1
     with:
       prompt-file: ${{ runner.temp }}/prompt.txt
       soft-fail: 'true'
