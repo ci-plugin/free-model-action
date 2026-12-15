@@ -188,6 +188,19 @@ test('resultFromRun maps a lane error and a timeout', () => {
   assert.equal(timedOut.code, 'TIMEOUT')
 })
 
+test('resultFromRun maps an output-token stop to MAX_TOKENS', () => {
+  const result = resultFromRun({
+    selection: selectionFor('auto', null),
+    parsed: parseEvents('{"type":"final","reason":{"kind":"max-tokens"},"text":""}'),
+    process: { code: 1, signal: null, stderr: 'dsh: task aborted: max-tokens', timedOut: false, error: null, elapsedMs: 5 },
+    startedAt: Date.now(),
+  })
+  assert.equal(result.ok, false)
+  assert.equal(result.code, 'MAX_TOKENS')
+  assert.equal(result.finish, 'max-tokens')
+  assert.match(result.message, /max-output-tokens/)
+})
+
 test('redactText strips common credentials and capText truncates', () => {
   const redacted = redactText('token ghp_abcdefghijklmnopqrstuvwxyz0123 and sk-abcdefghijklmnopqrstuvwx')
   assert.equal(redacted.count, 2)

@@ -265,6 +265,12 @@ export function resultFromRun({ selection, parsed, process: proc, startedAt }) {
   } else if (proc.error !== null && proc.error !== undefined) {
     code = 'TRANSPORT'
     message = String(proc.error.message ?? proc.error).slice(0, 500)
+  } else if (kind === 'max-tokens') {
+    code = reason?.error?.code ?? 'MAX_TOKENS'
+    const detail = reason?.error?.message
+    message = typeof detail === 'string' && detail.trim() !== ''
+      ? detail.trim().slice(0, 500)
+      : 'dsh reached the output token limit before finishing the answer; raise max-output-tokens'
   } else if (!exitZero) {
     code = reason?.error?.code ?? `DSH_EXIT_${proc.code ?? proc.signal ?? 'UNKNOWN'}`
     message = errorMessage(proc.stderr, final)

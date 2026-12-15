@@ -201,6 +201,7 @@ runs:
           --max-input-chars "$INPUT_MAX_INPUT_CHARS"
           --timeout-ms "$INPUT_TIMEOUT_MS"
           --permission-mode "$INPUT_PERMISSION_MODE"
+          --verbose
         )
 
         if [ -n "$INPUT_MODEL" ]; then

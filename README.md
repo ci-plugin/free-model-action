@@ -128,7 +128,7 @@ steps:
 | `prompt-file` | 空 | UTF-8 文件；优先于 `prompt`。 |
 | `system` | 空 | 前置到任务前的指令。 |
 | `system-file` | 空 | 指令文件；优先于 `system`。 |
-| `max-output-tokens` | `1200` | 写入插件 `defaultMaxTokens`。 |
+| `max-output-tokens` | `1200` | 写入插件 `defaultMaxTokens`。推理模型的思考 token 也计入这个上限；长 prompt 或需要推理的任务建议设为 `2000`–`4000` 以上。 |
 | `max-input-chars` | `60000` | 脱敏后的 prompt 字符上限。 |
 | `timeout-ms` | `180000` | 整次 dsh 运行的超时。 |
 | `permission-mode` | `read-only` | dsh 权限预设：`read-only`、`workspace-write`、`danger-full-access`。 |
@@ -200,6 +200,7 @@ dsh 每次调用自带的系统提示和工具定义，而不是调用方写的 
 | `TIMEOUT` | 整次运行超时。 |
 | `SERVER` | 上游 5xx。 |
 | `EMPTY_RESPONSE` | dsh 正常结束但没有答案文本。 |
+| `MAX_TOKENS` | 模型在给出答案前用完了 `max-output-tokens`（思考 token 也计入）；调大该输入后重试。 |
 | `DSH_EXIT_<n>` | dsh 以非 0 退出且没有给出更具体的错误码。 |
 | `DSH_ERROR` | dsh 给出了错误终止原因但没有错误码。 |
 
